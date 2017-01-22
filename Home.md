@@ -1,18 +1,36 @@
-Angular M empowers Angular 2 templates with directives based on domain model elements, such as, entity, properties, relationships and enumerations.
+# Motivation
 
-For instance, instead of writing concrete elements for every entity, such as: 
+Angular M empowers Angular 2 components with objects and directives based on domain model elements, such as, _entities_, _properties_, _relationships_ and _enumerations_. This way, Angular 2 components become generic and highly reusable, reducing effort to develop web front-end.
 
-    <tr>
-      <th>Name</th>
-      <th>Age</th>
-      <th>Address</th>
-    </tr>
+For instance, ordinary Angular 2 templates define concrete elements for every domain entity, such as the following table header: 
 
-A programmer can define generic and reusable elements:
+    <h1>Students:</h1>
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Address</th>
+      </tr>
+    </table>
+**Listing 1: Example of concrete Angular 2 template for a table header**
 
-    <tr>
-      <th *ngFor="let propertyType of entityType.propertyTypes">{{propertyType.name}}</th>
-    </tr>
+In spite of being a very simple artifact, the element structure pattern of **Listing 1** must be repeated for every domain entity that needs a table header.
+
+In other hand, Angular M implements the [Adaptive Object Model (AOM) architectural style](http://link.springer.com/chapter/10.1007/978-0-387-35607-5_1) in order to decouple GUI from domain. Therefore, programmers can define generic and reusable elements, such as:
+
+    <h1>{{entityType.plural}}</h1>
+    <table>
+      <tr>
+        <th *ngFor="let propertyType of entityType.propertyTypes">{{propertyType.name}}</th>
+      </tr>
+    <table>
+**Listing 2: Example of generic Angular M template**
+
+The generic template accesses an `entityType` objects which represents the metadata an domain entity. In this cases, it iterates over the entity properties (`*ngFor="let propertyType of entityType.propertyTypes"`) and writes property names between th tags `<th ... >{{propertyType.name}}</th>`.
+
+Explain AOM convention of et, e, pt and p
+
+Show entity structure.
 
 To access metadata, Angular 2 components should extends Angular M classes, such as, EntityTypeComponent with provides an entityType object.
 
