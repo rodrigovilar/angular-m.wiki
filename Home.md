@@ -45,10 +45,22 @@ TO DO
 
 # Metadata concepts
 
+AOM architectural style relies on Type Square pattern which names metadata elements as below:
+- Object classes, e.g. `Student`, as _EntityTypes_;
+- Object instances, e.g. `John` and `Mary`, as _Entities_;
+- Object attributes, e.g. `Name` and `Age`, as _PropertyTypes_;
+- Object attribute values, e.g. `'John'` and `15 years`, as _Properties_;
 
-Explain AOM convention of et, e, pt and p
+These four Type Square classes collaborate as **Figure 1** diagram shows.
 
 ![AOM Type Square pattern](http://esfinge.sourceforge.net/images/esfingeaom4.png)
+
+**Figure 1: Type square classes**
+
+Angular M implements Type Square pattern and exposes _EntityTypes_, _Entities_, _PropertyTypes_ and _Properties_ in its API. For this reason, programmers can setup metadata structure on application bootstrap and can use metadata elements to develop component templates.
+
+Relation among TS classes.
+
 
 
 To access metadata, Angular 2 components should extends Angular M classes, such as, EntityTypeComponent with provides an entityType object.
