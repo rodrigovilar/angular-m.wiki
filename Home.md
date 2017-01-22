@@ -21,26 +21,26 @@ a programmer can define generic forms:
 
     <form [formGroup]="myForm" (ngSubmit)="onSubmit(myForm.value)">
 
-      <div 
+      <label 
         *ngFor="let propertyType of entityType.propertyTypes" 
         [mgPropertyType]="'form_line'" 
         [propertyType]="propertyType" 
-        [mgForm]="myForm"></div>
+        [mgForm]="myForm"
+        for="{{propertyType.name}}">{{propertyType.name | titleCase}}</label>
 
       <input type="submit" value="Create {{ entityType.singular | titleCase }}">
     </form> 
 
-And generic form fields:
+And generic form fields (FormLineComponent):
 
-    <label for="{{propertyType.name}}">{{propertyType.name | titleCase}}</label>
     <input type="{{configuration.inputType}}" id="{{propertyType.name}}" 
-        placeholder="{{propertyType.name | titleCase}}" [formControl]="mgFormControl" ngModel>
+        placeholder="{{propertyType.name | titleCase}}" [formControl]="mgFormControl">
     <br>
 
 Connecting them with rules:
 
-    propertyTypeRule('form_line', '*', 'matricula', null, FormLineComponent, { inputType: 'number' })
-    propertyTypeRule('form_line', '*', '*',         null, FormLineComponent, { inputType: 'text' })
+    propertyTypeRule('form_line', '*', 'age', null, FormLineComponent, { inputType: 'number' })
+    propertyTypeRule('form_line', '*', '*',   null, FormLineComponent, { inputType: 'text' })
 
 In doing so, these generic components can be easily reused for distinct forms.
 
