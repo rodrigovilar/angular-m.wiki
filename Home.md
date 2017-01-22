@@ -1,6 +1,7 @@
 Angular M empowers Angular 2 templates with directives based on domain model elements, such as, entity, properties, relationships and enumerations.
 
 For instance, instead of writing concrete elements for every entity, such as: 
+
     <tr>
       <th>Name</th>
       <th>Age</th>
@@ -12,6 +13,8 @@ A programmer can define generic and reusable elements:
     <tr>
       <th *ngFor="let propertyType of entityType.propertyTypes">{{propertyType.name}}</th>
     </tr>
+
+To access metadata, Angular 2 components should extends Angular M classes, such as, EntityTypeComponent with provides an entityType object.
 
 For instance, instead of writing a complete form, such as: 
 
